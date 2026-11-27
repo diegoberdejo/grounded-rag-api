@@ -70,11 +70,17 @@ class Index:
         if not chunks:
             return 0
         vectors = self.embed([c.text for c in chunks])
-        if self.db.collection_exists(COLLECTION):
-            self.db.delete_collection(COLLECTION)  # full re-index keeps ids and content in sync
-        self.db.create_collection(
-            COLLECTION, vectors_config=models.VectorParams(size=len(vectors[0]), distance=models.Distance.COSINE)
-        )
+        size = len(vectors[0])
+        if self.db.collection_exists(COLLECTION) and self.db.get_collection(COLLECTION).config.params.vectors.size == size:
+            # Full re-index. Clear points instead of dropping the collection: in local on-disk mode
+            # delete_collection left the old points behind and every /ingest duplicated the index.
+            self.db.delete(COLLECTION, points_selector=models.FilterSelector(filter=models.Filter()))
+        else:  # first run, or the embedding model (vector size) changed
+            if self.db.collection_exists(COLLECTION):
+                self.db.delete_collection(COLLECTION)
+            self.db.create_collection(
+                COLLECTION, vectors_config=models.VectorParams(size=size, distance=models.Distance.COSINE)
+            )
         self.db.upsert(
             COLLECTION,
             points=[

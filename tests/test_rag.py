@@ -41,6 +41,16 @@ def test_search_ranks_the_right_document(tmp_path):
     assert hits[0].chunk.source == "a.md" and hits[0].chunk.section == "Tarjetas"
 
 
+def test_reingest_on_disk_replaces_instead_of_duplicating(tmp_path):
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "a.md").write_text("# Tarjetas\n\nBloquea tu tarjeta desde la app.", encoding="utf-8")
+    index = rag.Index(str(tmp_path / "qdrant"), fake_embed, fake_rerank)
+    index.ingest(docs)
+    index.ingest(docs)
+    assert index.db.count(rag.COLLECTION).count == 1
+
+
 def test_refuses_without_calling_the_model_when_nothing_is_relevant(tmp_path, monkeypatch):
     monkeypatch.setattr(rag, "MIN_RERANK_SCORE", 0.0)
 
