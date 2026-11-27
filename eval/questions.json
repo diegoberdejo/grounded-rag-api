@@ -1,0 +1,16 @@
+[
+  {"q": "¿Cuánto tarda en llegar mi tarjeta nueva si vivo en Arequipa?", "source": "tarjetas.md", "section": "Reposición de la tarjeta"},
+  {"q": "Me robaron la tarjeta, ¿qué hago?", "source": "tarjetas.md", "section": "Bloqueo por pérdida o robo"},
+  {"q": "¿Cuánto es el pago mínimo de la tarjeta?", "source": "tarjetas.md", "section": "Pago mínimo y fecha de pago"},
+  {"q": "¿Tengo que avisar al banco si viajo fuera del país?", "source": "tarjetas.md", "section": "Compras en el extranjero"},
+  {"q": "¿En cuántos días responden un reclamo?", "source": "reclamos.md", "section": "Plazos de respuesta"},
+  {"q": "No reconozco un consumo, ¿qué documentos necesito?", "source": "reclamos.md", "section": "Cómo presentar un reclamo"},
+  {"q": "Si me dan la razón, ¿cuándo me devuelven el dinero?", "source": "reclamos.md", "section": "Devolución de cargos"},
+  {"q": "¿Cuánto cuesta transferir 800 soles a otro banco?", "source": "transferencias.md", "section": "Transferencias interbancarias"},
+  {"q": "¿Cuál es el límite diario para transferir desde la app?", "source": "transferencias.md", "section": "Límites diarios"},
+  {"q": "¿Cuánto cuesta enviar dinero a Estados Unidos?", "source": "transferencias.md", "section": "Transferencias al exterior"},
+  {"q": "¿Cuál es el horario de las agencias?", "source": null},
+  {"q": "¿Qué tasa de interés tiene un préstamo hipotecario?", "source": null},
+  {"q": "¿Cómo abro una cuenta de ahorros?", "source": null},
+  {"q": "¿Banco Demo tiene seguro vehicular?", "source": null}
+]

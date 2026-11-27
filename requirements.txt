@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+fastembed
+qdrant-client
+anthropic
+pypdf
